@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { getRecipes } from '../api/recipes'
+import { isAuthenticated } from '../stores/auth'
 import AppLoader from '../components/AppLoader.vue'
 import ErrorMessage from '../components/ErrorMessage.vue'
 
@@ -27,6 +28,8 @@ onMounted(loadRecipes)
 <template>
   <h2>Recipes</h2>
 
+  <RouterLink v-if="isAuthenticated" to="/recipes/new" class="add">+ Add recipe</RouterLink>
+
   <AppLoader v-if="loading" />
   <ErrorMessage v-else-if="error" :message="error" @retry="loadRecipes" />
 
@@ -45,6 +48,8 @@ onMounted(loadRecipes)
 </template>
 
 <style scoped>
+.add { display: inline-block; margin-bottom: 12px; padding: 8px 14px; background: #2d3142;
+  color: #fff; border-radius: 6px; text-decoration: none; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .card { background: #fff; border-radius: 10px; overflow: hidden; text-decoration: none;
   color: inherit; box-shadow: 0 1px 4px rgba(0,0,0,.1); }

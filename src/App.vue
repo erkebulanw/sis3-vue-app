@@ -1,11 +1,24 @@
+<script setup>
+import { useRouter } from 'vue-router'
+import { isAuthenticated, user, logout } from './stores/auth'
+
+const router = useRouter()
+
+function onLogout() {
+  logout()
+  router.push({ name: 'home' })
+}
+</script>
+
 <template>
   <header class="header">
     <h1>🍳 Recipe Book</h1>
     <nav class="nav">
       <RouterLink to="/">Home</RouterLink>
       <RouterLink to="/recipes">Recipes</RouterLink>
-      <RouterLink to="/profile">Profile</RouterLink>
-      <RouterLink to="/login">Login</RouterLink>
+      <RouterLink v-if="isAuthenticated" to="/profile">Profile</RouterLink>
+      <RouterLink v-if="!isAuthenticated" to="/login">Login</RouterLink>
+      <a v-else href="#" @click.prevent="onLogout">Logout ({{ user?.username }})</a>
     </nav>
   </header>
 

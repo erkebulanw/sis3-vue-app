@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getRecipe, updateRecipe, deleteRecipe } from '../api/recipes'
+import { isAuthenticated } from '../stores/auth'
 import AppLoader from '../components/AppLoader.vue'
 import ErrorMessage from '../components/ErrorMessage.vue'
 import RecipeForm from '../components/RecipeForm.vue'
@@ -31,7 +32,6 @@ async function loadRecipe(id) {
   }
 }
 
-// immediate: загрузить сразу; watch: перезагрузить при смене :id в адресе
 watch(() => route.params.id, (id) => loadRecipe(id), { immediate: true })
 
 async function onSave(data) {
@@ -77,7 +77,7 @@ async function onDelete() {
           {{ recipe.prepTimeMinutes }} min · ⭐ {{ recipe.rating }}
         </p>
 
-        <div class="actions">
+        <div v-if="isAuthenticated" class="actions">
           <button @click="editing = true">Edit</button>
           <button class="danger" @click="onDelete">Delete</button>
         </div>
