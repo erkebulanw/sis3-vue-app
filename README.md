@@ -1,38 +1,50 @@
-# sis3-vue-app
+# Recipe Book (SIS 3, JS Framework Vue)
 
-This template should help get you started developing with Vue 3 in Vite.
+Multi-page Vue 3 application that loads data from a public mock API with axios.
 
-## Recommended IDE Setup
+**Demo:** <ссылка на деплой, если будет>
+**API:** https://dummyjson.com (recipes + auth)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Features
 
-## Recommended Browser Setup
+- 6 pages: Home, Recipes, Recipe details, New recipe, Login, Profile, plus a 404 page
+- Header and navigation bar on every page
+- Dynamic routing (`/recipes/:id`)
+- Lazy loading of all routes (`() => import(...)`)
+- Authorization: login via token, token stored in `localStorage`, protected routes (`/profile`, `/recipes/new`) with a navigation guard
+- Loading and error states (with a retry button) on every page that fetches data
+- CRUD with axios: list/read (GET), create (POST), update (PUT), delete (DELETE)
+- Axios instance with an interceptor that adds the `Authorization` header
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+> Note: dummyjson is a fake API. Create, update and delete requests return a successful response but do not change data on the server.
 
-## Customize configuration
+## Tech stack
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+Vue 3 (Composition API, `<script setup>`), Vue Router 4, axios, Vite
 
-## Project Setup
+## Project structure
 
-```sh
-npm install
+```
+src/
+  api/          axios client and recipe requests
+  components/   AppLoader, ErrorMessage, RecipeForm
+  router/       routes, lazy loading, auth guard
+  stores/       auth state (token, user, login, logout)
+  views/        pages
 ```
 
-### Compile and Hot-Reload for Development
+## Test account
 
-```sh
+- username: `emilys`
+- password: `emilyspass`
+
+## Run locally
+
+```bash
+git clone https://github.com/erkebulanw/sis3-vue-app.git
+cd sis3-vue-app
+npm install
 npm run dev
 ```
 
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
+Open http://localhost:5173
